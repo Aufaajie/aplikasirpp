@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet"
+     href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+    <!-- Menghubungkan CSS eksternal -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card shadow p-4">
+        <h2 class="text-center mb-4">📘 SmartPlan RPP Generator</h2>
+        <form method="POST">
+            <div class="mb-3">
+                <label class="form-label fw-bold">Topik</label>
+                <input name="topik" class="form-control" placeholder="Contoh: Sistem Pencernaan" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Kelas</label>
+                <input name="kelas" class="form-control" placeholder="Contoh: 8" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">CP / ATP</label>
+                <textarea name="cp" class="form-control" rows="4" placeholder="Masukkan CP atau ATP" required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">✨ Generate RPP</button>
+        </form>
+    </div>
+
+    {% if result %}
+    <div class="card shadow p-4 mt-4 position-relative">
+        <button class="btn btn-sm btn-secondary copy-btn" onclick="copyText()">Copy</button>
+        <h4 class="mb-3 text-center">📄 Hasil Generate RPP</h4>
+        <div id="output" class="card-output"><pre>{{ result }}</pre></div>
+    </div>
+    {% endif %}
+
+</div>
+
+<script>
+function copyText() {
+    let text = document.getElementById("output").innerText;
+    navigator.clipboard.writeText(text);
+    alert("✔ Teks berhasil dicopy!");
+}
+</script>
+
+</body>
+</html>
